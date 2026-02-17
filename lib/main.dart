@@ -1,30 +1,22 @@
 import 'package:flutter/material.dart';
-import 'package:hive_flutter/hive_flutter.dart';
-import 'task_model.dart';
-import 'task_list_screen.dart';
+import 'Pages/app_login_page.dart';
+import 'Pages/splachs_screen.dart';
 
-void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  await Hive.initFlutter();
-  Hive.registerAdapter(TaskModelAdapter());
-  await Hive.openBox<TaskModel>('tasks');
-
-  runApp(const ToDoApp());
+void main() {
+  runApp(MyApp());
 }
 
-class ToDoApp extends StatelessWidget {
-  const ToDoApp({super.key});
-
+class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'To-Do App',
-      debugShowCheckedModeBanner: false,
+      title: 'AI Powered Irrigation Management System',
       theme: ThemeData(
-        colorSchemeSeed: Colors.orange,
+        primarySwatch: Colors.teal,
         useMaterial3: true,
       ),
-      home: const TaskListScreen(),
+      home: SplashScreen(),
+      debugShowCheckedModeBanner: false,
     );
   }
 }
